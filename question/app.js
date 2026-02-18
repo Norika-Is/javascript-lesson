@@ -37,7 +37,11 @@ let playerList = [
 console.log(playerList[1].favorites[1]);
 
 //Q5
-console.log((playerList[0].age + playerList[1].age + playerList[2].age) / 3);
+let totalAge = 0;
+for (let i = 0; i < playerList.length; i++) {
+  totalAge += playerList[i].age;
+}
+console.log(totalAge / playerList.length);
 
 //Q6
 function sayHello() {
@@ -74,7 +78,7 @@ calc.divide = function(x, y) {
 calc.add(2, 5);
 calc.subtract(15, 5);
 calc.multiply(7, 7);
-calc.divide(25, 5);
+calc.divide(25, 5);
 
 //Q9
 function remainder(x, y) {
@@ -83,7 +87,7 @@ function remainder(x, y) {
 console.log('5を3で割った余りは' + remainder(5, 3) + 'です。');
 
 //Q10
-//変数xは関数foo内で宣言されているため、外側から参照しようとしてもできないため、
+//変数xは関数foo内のスコープで宣言されているため、外側から参照しようとしてもできないため、
 //x is not defined（変数 x が定義されていない）というエラーが出力されます。
 
 //応用編
@@ -98,8 +102,8 @@ setTimeout(function() {
 3000);
 
 //Q3
-let num = 0;
-if (num = 0) {
+let num = 1;
+if (num > 0) {
   console.log('num is greater than 0');
 }else if (num < 0) {
   console.log('num is less than 0');
